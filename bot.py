@@ -62,7 +62,7 @@ async def baocao(update: Update, context: ContextTypes.DEFAULT_TYPE):
 🔸NX3 : 
 🔸NX4
 🔸NX5 TRỞ NÊN 
-✅ PHẠT báo cáo này giữu nguyên DC2k2"""
+✅ PHẠT"""
 
     await update.message.reply_text(text)
 
