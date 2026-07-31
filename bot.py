@@ -1,9 +1,21 @@
 import os
+import threading
 from datetime import datetime
+from flask import Flask
 from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
 
 TOKEN = os.environ.get("TOKEN")
+
+keepalive = Flask(__name__)
+
+@keepalive.route("/")
+def home():
+    return "Bot DC2k2 dang song 24/7!"
+
+def chay_web():
+    port = int(os.environ.get("PORT", 8000))
+    keepalive.run(host="0.0.0.0", port=port)
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("✅ Bot đang sống! Gõ /baocao để lấy báo cáo.")
@@ -50,13 +62,15 @@ async def baocao(update: Update, context: ContextTypes.DEFAULT_TYPE):
 🔸NX3 : 
 🔸NX4
 🔸NX5 TRỞ NÊN 
-✅ PHẠT"""
+✅ PHẠT báo cáo này giữu nguyên DC2k2"""
 
     await update.message.reply_text(text)
 
 app = ApplicationBuilder().token(TOKEN).build()
 app.add_handler(CommandHandler("start", start))
 app.add_handler(CommandHandler("baocao", baocao))
+
+threading.Thread(target=chay_web, daemon=True).start()
 
 print("Bot dang chay 24/7!")
 app.run_polling()
